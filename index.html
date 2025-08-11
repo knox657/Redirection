@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Opening in Browser...</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 50px;
+        background-color: #f4f4f4;
+    }
+    a {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+</style>
+<script>
+(function() {
+    const targetURL = "https://movii-l.vercel.app/";
+    const ua = navigator.userAgent.toLowerCase();
+
+    // Detect Telegram or other in-app browsers
+    if (ua.includes("telegram") || ua.includes("tgapp") || ua.includes("instagram") || ua.includes("fbav")) {
+        // Try Android Chrome
+        if (ua.includes("android")) {
+            window.location.href = "googlechrome://" + targetURL.replace(/^https?:\/\//, "");
+        }
+        // Try iOS Safari
+        else if (ua.includes("iphone") || ua.includes("ipad")) {
+            window.location.href = targetURL;
+        }
+        // Fallback after 0.5s
+        setTimeout(() => {
+            window.location.href = targetURL;
+        }, 500);
+    } else {
+        // Not in an in-app browser — go directly
+        window.location.href = targetURL;
+    }
+})();
+</script>
+</head>
+<body>
+    <h2>Opening in your default browser...</h2>
+    <p>If it doesn’t open automatically, <a href="https://movii-l.vercel.app/">click here</a>.</p>
+</body>
+</html>
